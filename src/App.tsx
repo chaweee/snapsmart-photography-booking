@@ -82,7 +82,7 @@ function App() {
 
         <Route path="/admin" element={<ProtectedRoute roles={['admin']}><AdminLayout /></ProtectedRoute>}>
           <Route index element={<AdminDashboard />} />
-          <Route path="bookings" element={<><BookingViews key="adminBookings" mode="admin" /><BookingTeamAssignments /></>} />
+          <Route path="bookings" element={<BookingViews key="adminBookings" mode="admin" />} />
           <Route path="walk-in-booking" element={<AdminWalkInBooking />} />
           <Route path="calendar" element={<BookingViews key="adminCalendar" mode="calendar" />} />
           <Route path="payments" element={<PaymentProofs />} />
@@ -90,7 +90,7 @@ function App() {
           <Route path="galleries" element={<AdminGalleries />} />
           <Route path="portfolio" element={<PortfolioManager />} />
           <Route path="packages" element={<AdminPackages />} />
-          <Route path="team-members" element={<TeamDirectory />} />
+          <Route path="team-members" element={<><TeamDirectory /><BookingTeamAssignments /></>} />
           <Route path="to-do-list" element={<LiveTodoList />} />
           <Route path="notifications" element={<NotificationsPage mode="admin" />} />
         </Route>

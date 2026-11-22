@@ -77,6 +77,19 @@ export default function LiveTodoList() {
     finally { setBusy(false); }
   }
 
+  async function toggleTask(task: Task, completed: boolean) {
+    if (busy) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const status: TaskStatus = completed ? "Completed" : "Pending";
+      const { data, error: updateError } = await supabase.from("admin_tasks").update({ status }).eq("id", task.id).eq("status", task.status).select("id,title,description,due_date,priority,status,created_at").maybeSingle();
+      if (updateError || !data) throw new Error(updateError?.message ?? "Task changed elsewhere. Reload and try again.");
+      setTasks((current) => current.map((item) => item.id === task.id ? data as Task : item));
+      setNotice(completed ? "Task marked completed." : "Task moved to pending.");
+    } catch (failure) { setError(failure instanceof Error ? failure.message : "Could not update task."); }
+    finally { setBusy(false); }
+  }
+
   const visible = tasks.filter((task) => filter === "All" || task.status === filter);
   // 10 tasks per page; changing the filter starts again at page 1.
   const taskPage = clampPage(page, visible.length);
@@ -87,6 +100,7 @@ export default function LiveTodoList() {
     {error && <div className="live-todo-error" role="alert">{error} {loading ? null : <button type="button" onClick={() => { setLoading(true); setError(""); setRetry((value) => value + 1); }}>Reload</button>}</div>}
     <div className="live-todo-panel"><div className="live-todo-panel-top"><div><span>YOUR TASKS</span><h3>All the details, in one place</h3></div><label>Filter<select value={filter} onChange={(e) => { setFilter(e.target.value); setPage(1); }}><option>All</option><option>Pending</option><option>In Progress</option><option>Completed</option></select></label></div>
       {loading ? <p role="status">Loading tasks...</p> : error && tasks.length === 0 ? <p>Tasks could not be loaded.</p> : visible.length === 0 ? <div className="live-todo-empty"><strong>{tasks.length ? "No tasks match this filter" : "Your list is clear"}</strong><p>{tasks.length ? "Choose a different filter to see more tasks." : "Add a task to start organizing your work."}</p></div> : <ul className="live-todo-list">{pageSlice(visible, taskPage).map((task) => <li key={task.id} className={task.status === "Completed" ? "is-completed" : ""}>
+        <label className="live-todo-check"><input type="checkbox" checked={task.status === "Completed"} disabled={busy} aria-label={`${task.status === "Completed" ? "Mark pending" : "Mark completed"}: ${task.title}`} onChange={(event) => void toggleTask(task, event.target.checked)} /></label>
         <div className="live-todo-copy"><strong>{task.title}</strong>{task.description && <p>{task.description}</p>}<div className="live-todo-meta"><span className={`live-todo-priority ${task.priority.toLowerCase()}`}>{task.priority} priority</span><span>{task.status}</span>{task.due_date && <span>Due {task.due_date}</span>}</div></div>
         <div className="live-todo-actions"><button type="button" disabled={busy} onClick={() => openEdit(task)}>Edit</button><button type="button" disabled={busy} onClick={() => void deleteTask(task)}>Delete</button></div>
       </li>)}</ul>}

@@ -13,12 +13,36 @@
 .assignments-panel { margin-top: 24px; border: 1px solid #e9dfd5; padding: 24px; background: #fff; }
 .assignments-form { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; }
 .assignments-form label { flex: 1 1 220px; display: grid; gap: 7px; color: #66594f; font-size: .8rem; font-weight: 700; }
-.assignments-form select { min-width: 0; width: 100%; padding: 10px; border: 1px solid #ded4ca; background: white; }
-.assignments-form > button { padding: 10px 16px; border: 1px solid #29221e; color: white; background: #29221e; cursor: pointer; }
+.assignments-form select { box-sizing: border-box; min-width: 0; min-height: 46px; width: 100%; padding: 10px; border: 1px solid #ded4ca; border-radius: 5px; background: white; font: inherit; }
+.assignments-form > button { min-height: 46px; padding: 10px 18px; border: 1px solid #29221e; border-radius: 5px; color: white; background: #29221e; cursor: pointer; font-weight: 700; }
 .assignments-form button:disabled, .assignments-list button:disabled { opacity: .5; cursor: not-allowed; }
-.assignments-list h3 { font: 400 1.2rem Georgia, serif; }
-.assignments-list p { color: #807268; font-size: .8rem; }
-.assignments-list > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #eee7df; font-size: .8rem; }
+.assignment-booking-summary { display: grid; gap: 16px; padding: 20px; border: 1px solid #e9dfd5; border-radius: 8px; background: #faf6f1; }
+.assignment-summary-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.assignment-summary-header > div > span, .assignments-list-heading span { color: #a38169; font-size: .64rem; font-weight: 800; letter-spacing: .1em; }
+.assignment-summary-header h3 { margin: 6px 0 4px; overflow-wrap: anywhere; color: #342b25; font: 400 1.3rem Georgia, serif; }
+.assignment-summary-header p { margin: 0; color: #807268; font-size: .76rem; }
+.assignment-summary-header .assignment-summary-status { padding: 5px 9px; border-radius: 999px; color: #52745a; background: #e6f1e8; font-size: .67rem; font-weight: 700; }
+.assignment-booking-summary dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.assignment-booking-summary dl > div { min-width: 0; padding: 12px; border: 1px solid #eee4db; border-radius: 6px; background: #fffdfb; }
+.assignment-booking-summary dt { color: #998577; font-size: .68rem; }
+.assignment-booking-summary dd { margin: 6px 0 0; overflow-wrap: anywhere; color: #40352d; font-size: .8rem; font-weight: 700; line-height: 1.4; }
+.assignments-list { display: grid; gap: 14px; padding-top: 6px; }
+.assignments-list-heading { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 12px; }
+.assignments-list-heading h3 { margin: 6px 0; color: #342b25; font: 400 1.3rem Georgia, serif; }
+.assignments-list-heading p { margin: 0; color: #807268; font-size: .78rem; }
+.assignments-list-heading > strong { padding: 6px 10px; border-radius: 999px; color: #80624d; background: #f6eee7; font-size: .7rem; }
+.assignments-list .assignments-empty { margin: 0; padding: 20px; border: 1px dashed #e2d5c9; border-radius: 7px; color: #807268; background: #fffdfb; font-size: .8rem; }
+.assignment-member-list { display: grid; gap: 8px; }
+.assignment-member { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px; border: 1px solid #e9dfd5; border-radius: 7px; background: #fffdfb; }
+.assignment-member-person { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.assignment-member-avatar { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; color: #80624d; background: #f4e9df; font-size: .75rem; font-weight: 800; }
+.assignment-member-person strong, .assignment-member-person small { display: block; overflow-wrap: anywhere; }
+.assignment-member-person strong { color: #40352d; font-size: .82rem; }
+.assignment-member-person small { margin-top: 5px; color: #998577; font-size: .72rem; text-transform: capitalize; }
+.assignment-member > button { padding: 9px 12px; border: 1px solid #dfc1ba; border-radius: 5px; color: #934c40; background: #fffaf8; cursor: pointer; font-size: .75rem; font-weight: 700; }
+.assignment-member > button:hover { border-color: #bc8275; background: #fff2ee; }
+@media (max-width: 800px) { .assignment-booking-summary dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 450px) { .assignment-booking-summary dl { grid-template-columns: 1fr; } .assignments-panel { padding: 18px; } }
 .assignment-availability { padding: 18px; border: 1px solid #e9dfd5; background: #fcf9f5; }
 .assignment-availability > strong { color: #483a30; font: 400 1.15rem Georgia, serif; }
 .assignment-availability > p { color: #807268; font-size: .78rem; line-height: 1.6; }

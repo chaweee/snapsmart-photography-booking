@@ -1,0 +1,25 @@
+.cash-balance-panel .payments-toolbar p { margin: 6px 0 0; color: #897b70; font-size: .78rem; line-height: 1.5; }
+.cash-balance-body { display: grid; gap: 16px; padding: 0 24px 24px; color: #6f6056; font-size: .8rem; }
+.cash-balance-body > p { margin: 0; line-height: 1.6; }
+.cash-balance-body .cash-error { padding: 12px; border-radius: 6px; color: #9b3d34; background: #fff0ed; }
+.cash-balance-body .cash-notice { padding: 12px; border-radius: 6px; color: #426e4d; background: #edf7ef; }
+.cash-balance-list { display: grid; gap: 8px; }
+.cash-balance-list button { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 15px; border: 1px solid #eadfd6; border-radius: 7px; color: #45372e; background: #fffdfb; text-align: left; cursor: pointer; }
+.cash-balance-list button:hover { border-color: #a38169; background: #faf5ef; }
+.cash-balance-list button span { display: grid; gap: 6px; }
+.cash-balance-list button span:last-child { text-align: right; }
+.cash-balance-list small { color: #897b70; font-size: .72rem; }
+.cash-back { justify-self: start; padding: 8px 10px; border: 1px solid #e2d5cb; border-radius: 5px; color: #725641; background: #fff; cursor: pointer; font-weight: 700; }
+.cash-client { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px; padding: 18px; border: 1px solid #ecdfd3; border-radius: 8px; background: #faf5ef; }
+.cash-client span { display: block; color: #a38169; font-size: .63rem; font-weight: 800; letter-spacing: .1em; }
+.cash-client h4 { margin: 7px 0; color: #342b25; font: 400 1.3rem Georgia, serif; }
+.cash-client p { margin: 0; }
+.cash-client > div:last-child strong { display: block; margin-top: 6px; color: #416d4b; font-size: 1.2rem; }
+.cash-breakdown { display: flex; flex-wrap: wrap; gap: 16px; }
+.cash-balance-body form { display: grid; gap: 12px; max-width: 540px; padding: 18px; border: 1px solid #e9ddd2; border-radius: 8px; background: #fffdfb; }
+.cash-balance-body form label { display: grid; gap: 7px; color: #51443b; font-weight: 700; }
+.cash-balance-body input { box-sizing: border-box; width: 100%; padding: 11px; border: 1px solid #ded2c8; border-radius: 5px; font: inherit; }
+.cash-balance-body form small, .cash-balance-body form p { margin: 0; color: #897b70; font-size: .75rem; font-weight: 400; line-height: 1.5; }
+.cash-balance-body form button { justify-self: start; padding: 10px 16px; border: 1px solid #49362c; border-radius: 5px; color: #fff; background: #49362c; cursor: pointer; font-weight: 700; }
+.cash-balance-body button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 600px) { .cash-balance-body { padding: 0 16px 16px; } .cash-balance-list button { flex-wrap: wrap; } }

@@ -1,4 +1,5 @@
 :root {
+  font-size: 106.25%;
   --ink: #29221e;
   --paper: #f8f4ef;
   --accent: #98755b;
@@ -6,7 +7,7 @@
 }
 
 #root {
-  font-size: 17.5px;
+  font-size: 18px;
   min-height: 100vh;
 }
 

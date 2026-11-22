@@ -4,6 +4,9 @@
 .payments-page { font-family: Arial, Helvetica, sans-serif; gap: 24px; }
 .payments-header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 18px; }
 .payments-header h2 > span { color: #ba9579; }
+.payments-section-nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; border: 1px solid #e9ded4; border-radius: 8px; background: #f8f2ec; }
+.payments-section-nav button { padding: 10px 15px; border: 1px solid transparent; border-radius: 6px; color: #806d5f; background: transparent; cursor: pointer; font-size: .8rem; font-weight: 700; }
+.payments-section-nav button[aria-current="page"] { border-color: #e7d9cd; color: #403027; background: #fff; box-shadow: 0 2px 8px #3a27110d; }
 .payments-review-count { display: flex; align-items: baseline; gap: 8px; padding: 12px 16px; border: 1px solid #eadccc; background: #faf3eb; }
 .payments-review-count strong { color: #805c42; font: 400 1.5rem Georgia, serif; }
 .payments-review-count span { color: #987f6c; font-size: .72rem; }

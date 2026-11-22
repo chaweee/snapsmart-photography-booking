@@ -904,3 +904,8 @@
 .booking-success-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
 .booking-success-actions button, .booking-success-actions a { box-sizing: border-box; padding: 11px 16px; border: 1px solid #dacdc2; border-radius: 6px; color: #51443b; background: #fff; cursor: pointer; font: inherit; font-size: .8rem; font-weight: 700; text-decoration: none; }
 .booking-success-actions a { border-color: #342820; color: #fff; background: #342820; }
+.booking-cancellation-policy { margin: 0 0 20px; padding: 18px 20px; border: 1px solid #eadbcd; border-radius: 8px; background: #faf5ef; }
+.booking-cancellation-policy > span { color: #a38169; font-size: .64rem; font-weight: 800; letter-spacing: .12em; }
+.booking-cancellation-policy h3 { margin: 7px 0 10px; color: #342b25; font: 400 1.15rem Georgia, serif; }
+.booking-cancellation-policy p { margin: 0; color: #75685e; font-size: .8rem; line-height: 1.6; }
+.booking-cancellation-policy p + p { margin-top: 8px; }

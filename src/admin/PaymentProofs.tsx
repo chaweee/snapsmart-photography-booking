@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useToastMessage } from "../lib/toast";
 import "../components/LiveRecords.css";
@@ -7,6 +7,7 @@ import "./PaymentProofs.css";
 import Pagination from "../components/Pagination";
 import { clampPage, pageSlice } from "../lib/pagination";
 import RefundRequests from "./RefundRequests";
+import CashBalancePayments from "./CashBalancePayments";
 
 type Payment = { id: string; booking_id: string; amount: number; method: string; status: string; proof_path: string | null; created_at: string; bookings: { client_name: string; event_type: string; event_date: string; is_test: boolean; required_down_payment: number } | null };
 type Refund = { booking_id: string; refund_amount: number; refund_sent_at: string; refund_proof_path: string | null; bookings: { client_name: string; event_type: string; event_date: string } | null };
@@ -65,6 +66,9 @@ function ProofModal({ payment, url, onClose, onDownload, downloading, error, onV
 }
 
 export default function PaymentProofs() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedTab = searchParams.get("tab");
+  const activeTab = requestedTab === "cash" || requestedTab === "cancellations" ? requestedTab : searchParams.has("booking") ? "cancellations" : "all";
   const [payments, setPayments] = useState<Payment[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -177,14 +181,17 @@ export default function PaymentProofs() {
   // 10 payments per page; switching the status filter starts again at page 1.
   const currentPage = clampPage(page, transactions.length);
   return <section className="live-records payments-page"><header className="payments-header"><div><p>PAYMENT REVIEW</p><h2>Payments</h2><span>Review payment proofs and keep track of your bookings.</span></div>{!loading && !error && <div className="payments-review-count"><strong>{payments.filter((payment) => payment.status === "For Verification").length}</strong><span>awaiting review</span></div>}</header>
-    
+    <nav className="payments-section-nav" aria-label="Payment sections">{[{ id: "all", label: "All transactions" }, { id: "cash", label: "Cash balances" }, { id: "cancellations", label: "Cancellation & refunds" }].map((tab) => <button key={tab.id} type="button" aria-current={activeTab === tab.id ? "page" : undefined} onClick={() => setSearchParams(tab.id === "all" ? {} : { tab: tab.id })}>{tab.label}</button>)}</nav>
+    {activeTab === "all" && <>
     {error && <div role="alert">{error} <button type="button" onClick={() => { setLoading(true); setError(""); setRetry((value) => value + 1); }}>Retry</button></div>}
     {refundError && <p role="alert">{refundError} <button type="button" onClick={() => setRefundRevision((value) => value + 1)}>Retry</button></p>}
     <div className="payments-panel"><div className="payments-toolbar"><div><span>PAYMENT RECORDS</span><h3>All transactions</h3></div><div className="payments-filters">{["All", "For Verification", "Verified", "Rejected", "Refunded"].map((option) => <button key={option} type="button" aria-pressed={filter === option} onClick={() => { setFilter(option); setPage(1); }}>{option === "For Verification" ? "For review" : option}</button>)}</div></div>
     {loading ? <p className="payments-empty" role="status">Loading payments...</p> : error ? <p className="payments-empty">Payment records could not be loaded.</p> : !transactions.length ? <div className="payments-empty"><strong>No matching transactions</strong><p>Payments and recorded refunds will appear here.</p></div> : <div className="payments-table-wrap"><table className="payments-table"><thead><tr><th>Client / event</th><th>Amount</th><th>Method</th><th>Status</th><th>Proof / details</th></tr></thead><tbody>{pageSlice(transactions, currentPage).map((item) => item.kind === "payment" ? <tr key={`payment-${item.payment.id}`}><td><strong>{item.payment.bookings?.client_name ?? "Client unavailable"}</strong><small>{item.payment.bookings ? `${item.payment.bookings.event_type} · ${item.payment.bookings.event_date}` : item.payment.booking_id}</small>{item.payment.bookings?.is_test && <small className="payments-test">TEST · simulated</small>}</td><td><strong>{peso(Number(item.payment.amount))}</strong><small>{item.payment.status === "Verified" ? item.payment.bookings?.is_test ? "Simulated amount" : "Verified payment" : "Expected amount"}</small></td><td>{item.payment.method}</td><td><span className={`payments-status ${item.payment.status === "Verified" ? "verified" : item.payment.status === "Rejected" ? "rejected" : "pending"}`}>{item.payment.status}</span></td><td>{item.payment.proof_path ? <button className="payment-proof-view-button" type="button" disabled={!!opening} onClick={() => void previewProof(item.payment)}>{opening === item.payment.id ? "Loading..." : "View proof →"}</button> : <span className="payments-no-proof">No proof</span>}</td></tr> : <tr key={`refund-${item.refund.booking_id}`}><td><strong>{item.refund.bookings?.client_name ?? "Client unavailable"}</strong><small>{item.refund.bookings ? `${item.refund.bookings.event_type} · ${item.refund.bookings.event_date}` : item.refund.booking_id}</small></td><td><strong>{Number(item.refund.refund_amount) > 0 ? `−${peso(Number(item.refund.refund_amount))}` : peso(0)}</strong><small>{Number(item.refund.refund_amount) > 0 ? "Refund outflow · manually recorded" : "No refund due"}</small></td><td>Manual refund</td><td><span className="payments-status verified">{Number(item.refund.refund_amount) > 0 ? "Refund sent" : "No refund due"}</span></td><td><Link className="payment-proof-view-button" to={`/admin/payments?booking=${encodeURIComponent(item.refund.booking_id)}#refund-requests`}>View refund →</Link></td></tr>)}</tbody></table></div>}
     {!loading && !error && <Pagination page={currentPage} total={transactions.length} onChange={setPage} itemLabel="transactions" className="payments-pagination" />}
     </div>
-    <RefundRequests onChanged={() => setRefundRevision((value) => value + 1)} />
+    </>}
+    {activeTab === "cash" && <CashBalancePayments onRecorded={() => { setLoading(true); setRetry((value) => value + 1); }} />}
+    {activeTab === "cancellations" && <RefundRequests onChanged={() => setRefundRevision((value) => value + 1)} />}
     {preview && payments.find((payment) => payment.id === preview.id) && <ProofModal payment={payments.find((payment) => payment.id === preview.id)!} url={preview.url} onClose={() => { if (!verifying) setPreview(null); }} onDownload={() => { const payment = payments.find((item) => item.id === preview.id); if (payment) void openProof(payment); }} downloading={!!opening} error={error} onVerify={() => { const payment = payments.find((item) => item.id === preview.id); if (payment) void verifyTestPayment(payment); }} onReview={(action, amount) => { const payment = payments.find((item) => item.id === preview.id); if (payment) void reviewPayment(payment, action, amount); }} verifying={verifying} />}
   </section>;
 }

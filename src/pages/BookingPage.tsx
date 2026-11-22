@@ -372,6 +372,13 @@ function BookingPage() {
                   <h2>Down payment</h2>
                 </div>
 
+                <div className="booking-cancellation-policy">
+                  <span>BEFORE YOU PAY</span>
+                  <h3>Cancellation &amp; refund policy</h3>
+                  <p>For confirmed bookings, cancellation requests submitted within 72 hours after the required down payment is fully verified are eligible for a full refund of verified payments. After 72 hours, a cancellation fee of up to ₱1,000 is deducted, but not more than the verified amount paid.</p>
+                  <p>Requests are reviewed by the studio and refunds are sent manually. If your payment has not yet been verified or the event date has passed, please contact the studio for assistance.</p>
+                </div>
+
                 <div className="payment-overview">
                   <div>
                     <span>Package Price</span>
