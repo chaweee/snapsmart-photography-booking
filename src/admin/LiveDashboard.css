@@ -9,9 +9,7 @@
 /* When no month is picked (all dates), hide the browser's "--------- ----" and show "All dates" instead. */
 .live-month-field { position: relative; display: block; }
 .live-month-field.is-all-dates input { color: transparent; }
-.live-month-field.is-all-dates input:focus { color: inherit; }
 .live-month-field.is-all-dates::before { content: attr(data-empty-label); position: absolute; top: 50%; left: 9px; transform: translateY(-50%); color: #302821; font-weight: 700; pointer-events: none; }
-.live-month-field.is-all-dates:focus-within::before { content: none; }
 .live-dashboard-controls button { min-height: 42px; border: 1px solid #302821; padding: 0 16px; color: #302821; background: white; cursor: pointer; font-size: .75rem; font-weight: 700; }
 .live-dashboard-controls button:last-child { color: white; background: #302821; }
 .live-dashboard-controls button:disabled { opacity: .45; cursor: not-allowed; }
@@ -26,6 +24,16 @@
 .live-dashboard-cards span { color: #5e5148; font-size: .9rem; font-weight: 700; }
 .live-dashboard-cards strong { display: block; margin: 12px 0 7px; overflow-wrap: anywhere; color: #302821; font-family: Georgia, serif; font-size: 1.9rem; font-weight: 400; }
 .live-dashboard-cards p, .live-empty { margin: 0; color: #897b70; font-size: .76rem; line-height: 1.6; }
+.live-refund-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px; }
+.live-refund-heading > span { color: #a38169; font-size: .64rem; font-weight: 800; letter-spacing: .13em; }
+.live-refund-heading h3 { margin: 7px 0; color: #342b25; font: 400 1.35rem Georgia, serif; }
+.live-refund-heading p { margin: 0; color: #897b70; font-size: .76rem; line-height: 1.5; }
+.live-refund-metrics { display: grid; grid-template-columns: repeat(2, minmax(160px, 1fr)); flex: 0 1 440px; gap: 12px; }
+.live-refund-metrics > div { display: grid; gap: 7px; min-width: 0; padding: 14px 16px; border: 1px solid #eadfd6; border-radius: 7px; background: #fffdfb; }
+.live-refund-metrics > div:last-child { border-color: #d2e1d5; background: #f5faf6; }
+.live-refund-metrics span, .live-refund-metrics small { color: #897b70; font-size: .72rem; }
+.live-refund-metrics strong { overflow-wrap: anywhere; color: #342b25; font: 400 1.35rem Georgia, serif; }
+@media (max-width: 500px) { .live-refund-metrics { flex-basis: 100%; grid-template-columns: 1fr; } }
 .live-dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .live-dashboard-wide { grid-column: 1 / -1; }
 .live-panel-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
@@ -40,6 +48,10 @@
 .live-chart-track { height: 8px; overflow: hidden; border-radius: 999px; background: #f0e9e3; }
 .live-chart-bar { height: 100%; border-radius: inherit; background: #a58870; }
 .live-table-wrap { overflow-x: auto; }
+.live-booking-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+.live-booking-filter label { color: #6b5f55; font-size: .75rem; font-weight: 700; }
+.live-booking-filter select { min-height: 38px; padding: 0 32px 0 10px; border: 1px solid #dfd4ca; border-radius: 4px; color: #342b25; background: #fff; font: inherit; font-size: .78rem; }
+.live-booking-filter span { color: #897b70; font-size: .72rem; }
 .live-table-wrap table { width: 100%; border-collapse: collapse; text-align: left; font-size: .78rem; }
 .live-table-wrap th, .live-table-wrap td { border-bottom: 1px solid #f0e9e3; padding: 12px; }
 .live-table-wrap th { color: #927b69; font-size: .68rem; text-transform: uppercase; }

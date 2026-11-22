@@ -95,6 +95,15 @@
   white-space: nowrap;
 }
 
+@media (min-width: 941px) {
+  .is-client-navigation .navbar-links .navbar-link,
+  .is-client-navigation .navbar-links .navbar-logout-button { font-size: .85rem; }
+}
+@media (max-width: 940px) {
+  .is-client-navigation .navbar-navigation .navbar-links .navbar-link,
+  .is-client-navigation .navbar-navigation .navbar-links .navbar-logout-button { font-size: 1rem; }
+}
+
 .navbar-links a,
 .navbar-links .navbar-link,
 .navbar-login,

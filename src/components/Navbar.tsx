@@ -273,7 +273,7 @@ const Navbar: FunctionComponent<NavbarProps> = () => {
   );
 
   return (
-    <header className="site-header">
+    <header className={`site-header${session && role === "client" ? " is-client-navigation" : ""}`}>
       <ConfirmDialog open={confirmLogout} title="Log out?" message="You'll need to sign in again to access your account." confirmLabel="Log out" busy={loggingOut} onConfirm={() => void handleLogout()} onCancel={() => setConfirmLogout(false)} />
       <div className="navbar-container">
         <button

@@ -8,6 +8,7 @@ import Pagination from "./Pagination";
 import { clampPage, pageOfIndex, pageSlice } from "../lib/pagination";
 import { estimatedDeliverablesDate } from "../lib/deliverables";
 import ConfirmDialog from "./ConfirmDialog";
+import BookingCancellation from "./BookingCancellation";
 
 type Booking = { id: string; client_id: string | null; client_name: string; client_email: string | null; client_phone: string | null; client_address: string | null; package_id: string | null; package_snapshot: { name?: string; subtitle?: string; inclusions?: string[] } | null; event_type: string; other_event_type: string | null; event_date: string; start_time: string | null; end_time: string | null; event_location: string; church_location: string | null; theme_motif: string | null; bride_name: string | null; groom_name: string | null; notes: string | null; status: string; total_amount: number; required_down_payment: number; public_gallery_permission: boolean; preferred_photographer_id: string | null; preferred_videographer_id: string | null; is_test: boolean };
 type TeamMember = { id: string; full_name: string };
@@ -154,7 +155,7 @@ function BookingDetails({ booking, isClient, onPaymentSubmitted }: { booking: Bo
     <DeliverablesStatus key={booking.id} booking={booking} isClient={isClient} />
     <div className="booking-view-payment"><h4>Payment records</h4>{paymentLoading ? <p>Loading payments...</p> : paymentError ? <p role="alert">Could not load payments: {paymentError}</p> : <><p>Verified total: <strong>{money(verified)}</strong>{booking.is_test && " (simulated)"}</p>{payments.length ? <ul>{payments.map((payment) => <li key={payment.id}>{payment.method} · {money(Number(payment.amount))} · {payment.status}</li>)}</ul> : <p>No payment records yet.</p>}</>}</div>
     {isClient && !booking.is_test && booking.status === "Payment Insufficient" && !paymentLoading && !paymentError && <div className="booking-payment-shortage"><strong>{payments.some((payment) => payment.status === "Rejected") ? "Payment proof needs attention" : "Additional payment needed"}</strong><p>Remaining down payment based on verified payments: {money(remaining)}. Submit a proof for admin review. If you already paid, contact the administrator before sending another payment.</p><button type="button" className="booking-view-primary" onClick={() => setAdditionalOpen(true)}>Send another payment</button></div>}
-    {["Confirmed", "Completed"].includes(booking.status) ? <button className="booking-view-primary" type="button" disabled={paymentLoading || !!paymentError} onClick={() => setReceiptOpen(true)}>View contract receipt</button> : <p>Receipt will be available once the booking is confirmed.</p>}
+    <div className="booking-receipt-cancellation-actions">{["Confirmed", "Completed"].includes(booking.status) ? <button className="booking-view-primary" type="button" disabled={paymentLoading || !!paymentError} onClick={() => setReceiptOpen(true)}>View contract receipt</button> : <p>Receipt will be available once the booking is confirmed.</p>}{isClient && <BookingCancellation key={`cancellation-${booking.id}`} bookingId={booking.id} status={booking.status} isClient isTest={booking.is_test} requiredDownPayment={Number(booking.required_down_payment)} refreshBooking={onPaymentSubmitted} />}</div>
     {receiptOpen && ["Confirmed", "Completed"].includes(booking.status) && <dialog ref={receiptDialog} className="booking-agreement-dialog receipt-dialog" aria-labelledby="receipt-title" onClose={() => setReceiptOpen(false)}>
       <header className="receipt-controls"><div><span>TONI PHOTOGRAPHY</span><h2>Contract receipt</h2></div><button type="button" aria-label="Close receipt" onClick={() => receiptDialog.current?.close()}>×</button></header>
       <div className="booking-agreement-body receipt-content">
@@ -178,7 +179,7 @@ function BookingDetails({ booking, isClient, onPaymentSubmitted }: { booking: Bo
 export default function BookingViews({ mode }: { mode: "admin" | "client" | "calendar" }) {
   const { session } = useAuth();
   const [searchParams] = useSearchParams();
-  const requestedBooking = mode === "admin" ? searchParams.get("booking") : null;
+  const requestedBooking = mode === "admin" || mode === "client" ? searchParams.get("booking") : null;
   const userId = session?.user.id;
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [selected, setSelected] = useState("");

@@ -2,6 +2,8 @@ import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { formatPeso, type PhotographyPackage } from "../data/packages";
 import { supabase } from "../lib/supabase";
+import BookingTimeSelect from "../components/BookingTimeSelect";
+import BookingDatePicker from "../components/BookingDatePicker";
 import { useToastMessage } from "../lib/toast";
 import { EMAIL_ERROR, PHONE_PATTERN, emailInputProps, filterEmailInput, filterNameInput, findNameError, isValidEmail, isValidPhone, nameInputProps } from "../lib/validation";
 import "./Admin.css";
@@ -64,6 +66,7 @@ function AdminWalkInBooking() {
       if (nameError) { setMessage(nameError); return; }
       if (!isValidEmail(String(form.get("email") ?? ""))) { setMessage(EMAIL_ERROR); return; }
       if (!isValidPhone(String(form.get("phone") ?? "").trim())) { setMessage("Phone number must contain exactly 11 digits."); return; }
+      if (!String(form.get("eventDate") ?? "")) { setMessage("Please choose an event date."); return; }
       const amountText = String(form.get("amountReceived") ?? "").trim();
       const amount = Number(amountText);
       if (!/^\d+(?:\.\d{1,2})?$/.test(amountText) || !Number.isFinite(amount) || amount > selectedPackage.price) { setMessage("Enter the actual cash received using up to two decimal places, without commas."); return; }
@@ -79,7 +82,10 @@ function AdminWalkInBooking() {
       if (!data) throw new Error("The booking could not be confirmed saved.");
       setSaved(true);
       setMessage("Walk-in booking saved. The client can access it after signing up and verifying the same email address.");
-    } catch (failure) { setMessage(`${failure instanceof Error ? failure.message : "Could not save the booking."} Retry uses the same request; check Bookings before starting another.`); }
+    } catch (failure) {
+      if (failure instanceof Error && failure.message.includes("event date is no longer available")) { request.current = null; setLocked(false); }
+      setMessage(`${failure instanceof Error ? failure.message : "Could not save the booking."} Check Bookings before starting another.`);
+    }
     finally { guard.current = false; setBusy(false); }
   };
 
@@ -218,14 +224,11 @@ function AdminWalkInBooking() {
 
               {eventType === "Special Event" && <label className="walkin-field"><span>What kind of event?</span><input name="otherEventType" type="text" maxLength={150} required /></label>}
 
-              <label className="walkin-field">
-                <span>Event Date</span>
-                <input name="eventDate" type="date" required />
-              </label>
+              <BookingDatePicker />
 
               <label className="walkin-field">
                 <span>Start Time</span>
-                <input name="startTime" type="time" required />
+                <BookingTimeSelect />
               </label>
 
               <label className="walkin-field full">

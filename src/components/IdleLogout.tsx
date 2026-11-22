@@ -12,6 +12,7 @@ const IDLE_LIMIT_MS = 15 * 60 * 1000;
 const WARNING_MS = 60 * 1000;
 // Shared across tabs so activity in one open tab keeps the others signed in too.
 const STORAGE_KEY = "snapsmart-last-activity";
+const SESSION_KEY = "snapsmart-activity-session";
 const ACTIVITY_EVENTS = ["mousemove", "mousedown", "keydown", "wheel", "touchstart", "scroll"] as const;
 
 const readLastActivity = () => {
@@ -27,12 +28,21 @@ const writeLastActivity = (time: number) => {
   try { window.localStorage.setItem(STORAGE_KEY, String(time)); } catch { /* storage unavailable: this tab still tracks in memory */ }
 };
 
+function sessionIdFromToken(token: string): string | null {
+  try {
+    const payload = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const id: unknown = JSON.parse(atob(payload)).session_id;
+    return typeof id === "string" ? id : null;
+  } catch { return null; }
+}
+
 /** Logs the user out after 15 minutes of inactivity, with a 60-second warning first. */
 export default function IdleLogout() {
   const { session } = useAuth();
   const navigate = useNavigate();
   const showToast = useToast();
   const signedIn = Boolean(session);
+  const sessionId = session ? sessionIdFromToken(session.access_token) : null;
 
   const lastActivity = useRef(0);
   const lastWrite = useRef(0);
@@ -59,7 +69,6 @@ export default function IdleLogout() {
     if (loggingOut.current) return;
     loggingOut.current = true;
     setSecondsLeft(null);
-    try { window.localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
     // Leave protected pages first so their login guard doesn't redirect to /login.
     navigate("/", { replace: true });
     const { error } = await supabase.auth.signOut();
@@ -71,9 +80,13 @@ export default function IdleLogout() {
   // Track activity while signed in.
   useEffect(() => {
     if (!signedIn) return;
-    // Reopening the site after being away longer than the limit logs out right away.
-    // A fresh sign-in has no stored time yet, so it starts the timer now.
-    const stored = readLastActivity();
+    // A new authentication session gets a new timer; token refreshes retain session_id.
+    let sameSession = false;
+    try {
+      sameSession = !!sessionId && window.localStorage.getItem(SESSION_KEY) === sessionId;
+      if (sessionId && !sameSession) window.localStorage.setItem(SESSION_KEY, sessionId);
+    } catch { /* use an in-memory timer if storage is unavailable */ }
+    const stored = sameSession ? readLastActivity() : 0;
     if (stored && Date.now() - stored >= IDLE_LIMIT_MS) { void logOut(); return; }
     lastActivity.current = stored || Date.now();
     writeLastActivity(lastActivity.current);
@@ -88,7 +101,7 @@ export default function IdleLogout() {
       ACTIVITY_EVENTS.forEach((name) => window.removeEventListener(name, onActivity, { capture: true }));
       window.removeEventListener("storage", onStorage);
     };
-  }, [signedIn, markActive, logOut]);
+  }, [signedIn, sessionId, markActive, logOut]);
 
   // Check once a second: show the warning, count down, then log out.
   useEffect(() => {

@@ -11,6 +11,9 @@ import { formatPeso, type PhotographyPackage } from "../data/packages";
 import "./BookingPage.css";
 import { useAuth } from "../auth/authContext";
 import BookingClientInformation from "./BookingClientInformation";
+import BookingTimeSelect from "../components/BookingTimeSelect";
+import BookingDatePicker from "../components/BookingDatePicker";
+import { assertDateAvailable } from "../lib/bookingAvailability";
 import { supabase } from "../lib/supabase";
 import { EMAIL_ERROR, filterNameInput, findNameError, isValidEmail, isValidPhone, nameInputProps } from "../lib/validation";
 
@@ -28,12 +31,19 @@ function BookingPage() {
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
+  const successDialog = useRef<HTMLDialogElement>(null);
   const [requestLocked, setRequestLocked] = useState(false);
   const [selectedProof, setSelectedProof] = useState<File | null>(null);
   const [proofError, setProofError] = useState("");
   const proofInput = useRef<HTMLInputElement>(null);
   const submitGuard = useRef(false);
   const bookingRequest = useRef<{ id: string; path: string; file: File; payload: Record<string, unknown>; uploaded: boolean } | null>(null);
+
+  useEffect(() => {
+    if (successOpen && successDialog.current && !successDialog.current.open) successDialog.current.showModal();
+    if (!successOpen && successDialog.current?.open) successDialog.current.close();
+  }, [successOpen]);
 
   useEffect(() => {
     let active = true;
@@ -84,6 +94,7 @@ function BookingPage() {
       if (!isValidPhone(String(data.get("phone") ?? "").trim())) { setMessage("Phone number must contain exactly 11 digits."); return; }
       const start = String(data.get("startTime") ?? "");
       if (!start) { setMessage("Please choose a start time."); return; }
+      if (!String(data.get("eventDate") ?? "")) { setMessage("Please choose an event date."); return; }
     }
     submitGuard.current = true;
     setSubmitting(true); setRequestLocked(true); setMessage("");
@@ -91,6 +102,8 @@ function BookingPage() {
     try {
       if (!bookingRequest.current) {
         if (!(file instanceof File) || !selectedPackage) throw new Error("Booking details are missing.");
+        stage = "availability check";
+        await assertDateAvailable(String(data.get("eventDate") ?? ""));
         const id = crypto.randomUUID();
         const extension = file.type === "image/png" ? "png" : file.type === "application/pdf" ? "pdf" : "jpg";
         bookingRequest.current = { id, path: `booking/${session.user.id}/${id}.${extension}`, file, uploaded: false, payload: {
@@ -109,10 +122,18 @@ function BookingPage() {
       }
       stage = "booking save";
       const { data: bookingId, error: submitError } = await supabase.rpc("submit_booking_with_preferences", { submission_id: request.id, form_data: request.payload, proof_path: request.path });
-      if (submitError) throw new Error(submitError.message);
+      if (submitError) {
+        if (submitError.code === "23514" && submitError.message.includes("event date is no longer available")) {
+          bookingRequest.current = null;
+          setRequestLocked(false);
+          throw new Error("This date was just booked. Choose another date; if you already sent payment, contact the studio before paying again.");
+        }
+        throw new Error(submitError.message);
+      }
       if (!bookingId) throw new Error("The server did not return a booking ID.");
       setSubmitted(true);
-      setMessage("Your booking has been submitted successfully!");
+      setSuccessOpen(true);
+      setMessage("");
     } catch (failure) {
       setMessage(`Could not confirm submission (${stage}): ${failure instanceof Error ? failure.message : "Please try again."} Retry uses the same request; check My Bookings before starting another booking.`);
       if (!bookingRequest.current) setRequestLocked(false);
@@ -253,14 +274,11 @@ function BookingPage() {
                     <input name="otherEventType" type="text" maxLength={150} placeholder="e.g. Graduation, anniversary" required />
                   </label>}
 
-                  <label className="booking-field">
-                    <span>Event Date</span>
-                    <input name="eventDate" type="date" required />
-                  </label>
+                  <BookingDatePicker />
 
                   <label className="booking-field">
                     <span>Start Time</span>
-                    <input name="startTime" type="time" aria-describedby="coverage-time-note" required />
+                    <BookingTimeSelect describedBy="coverage-time-note" />
                     <small id="coverage-time-note" className="booking-time-note"><span aria-hidden="true">◷</span> Coverage continues until the program ends.</small>
                   </label>
 
@@ -428,6 +446,13 @@ function BookingPage() {
           </div>
         </section>
       </main>
+      <dialog ref={successDialog} className="booking-success-dialog" aria-labelledby="booking-success-title" aria-describedby="booking-success-description" onClose={() => setSuccessOpen(false)}>
+        <div className="booking-success-icon" aria-hidden="true">✓</div>
+        <span>BOOKING REQUEST SENT</span>
+        <h2 id="booking-success-title">Request submitted</h2>
+        <p id="booking-success-description">Your booking request and payment proof were submitted for review. Your booking is not confirmed until the administrator verifies the required down payment.</p>
+        <div className="booking-success-actions"><button type="button" onClick={() => setSuccessOpen(false)}>Stay on this page</button><Link to="/client/bookings">View my bookings →</Link></div>
+      </dialog>
     </div>
   );
 }

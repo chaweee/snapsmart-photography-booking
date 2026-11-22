@@ -6,6 +6,7 @@ import { clampPage, pageSlice } from "../lib/pagination";
 import "../gallery.css";
 
 type Photo = { id: string; title: string; image_url: string };
+const PORTFOLIO_PAGE_SIZE = 24;
 async function preparePortfolioImage(file: File): Promise<File> {
   const image = await createImageBitmap(file);
   try {
@@ -92,10 +93,10 @@ export default function PortfolioManager() {
   return <section className="private-gallery-page"><div className="admin-page-header"><div><p>SHOWCASE</p><h2>Public portfolio</h2><span>Photos here are visible to everyone, including visitors who are not logged in.</span></div></div>
     
     <form className="private-gallery-panel portfolio-upload-panel" onSubmit={upload}>
-      <div className="portfolio-upload-heading"><span>YOUR SHOWCASE</span><h3>Add portfolio photos</h3><p>Only upload photos you have permission to publish. Private client galleries remain separate.</p></div>
+      <div className="portfolio-upload-heading"><span>YOUR SHOWCASE</span><h3>Add portfolio photos</h3><p>Photos are published publicly after upload. Check the client's public photo permission in their booking or gallery before uploading; this separate manual upload does not check it automatically.</p></div>
       <label className="gallery-file-picker portfolio-file-picker"><input key={inputKey} type="file" multiple required disabled={busy} accept="image/jpeg,image/png,image/webp" onChange={(event) => setFiles(Array.from(event.target.files ?? []))} /><span className="gallery-file-icon" aria-hidden="true">↑</span><span className="gallery-file-copy"><strong>{files.length ? `${files.length} ${files.length === 1 ? "photo" : "photos"} selected` : "Choose photos to upload"}</strong><small>{files.length ? files.map((file) => file.name).join(", ") : "Select up to 5 photos · JPEG, PNG or WebP"}</small></span><span className="gallery-file-browse" aria-hidden="true">Browse files</span></label>
       <div className="portfolio-upload-footer"><p>Up to 25 MB each. Large photos are compressed or resized for Cloudinary; keep the originals separately.</p><button type="submit" disabled={busy || !files.length}>{busy ? "Preparing and uploading..." : "Upload and publish →"}</button></div>
     </form>
-    <div className="private-gallery-panel"><h3>Published photos</h3>{photos.length ? <div className="gallery-admin-photo-grid">{pageSlice(photos, clampPage(page, photos.length)).map((photo) => <div className="gallery-admin-photo" key={photo.id}><img src={photo.image_url} alt="Portfolio photo" loading="lazy" /><button type="button" disabled={busy} onClick={() => void deletePhoto(photo)}>Delete photo</button></div>)}</div> : <p>No published photos yet.</p>}<Pagination className="admin-list-pagination" page={clampPage(page, photos.length)} total={photos.length} onChange={setPage} itemLabel="photos" /></div>
+    <div className="private-gallery-panel"><h3>Published photos</h3>{photos.length ? <div className="gallery-admin-photo-grid">{pageSlice(photos, clampPage(page, photos.length, PORTFOLIO_PAGE_SIZE), PORTFOLIO_PAGE_SIZE).map((photo) => <div className="gallery-admin-photo" key={photo.id}><img src={photo.image_url} alt="Portfolio photo" loading="lazy" /><button type="button" disabled={busy} onClick={() => void deletePhoto(photo)}>Delete photo</button></div>)}</div> : <p>No published photos yet.</p>}<Pagination className="admin-list-pagination" page={clampPage(page, photos.length, PORTFOLIO_PAGE_SIZE)} total={photos.length} pageSize={PORTFOLIO_PAGE_SIZE} onChange={setPage} itemLabel="photos" /></div>
   </section>;
 }

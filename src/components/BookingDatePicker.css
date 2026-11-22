@@ -1,0 +1,16 @@
+.booking-date-picker { display: grid; align-content: start; gap: 7px; min-width: 0; }
+.booking-date-label { color: #51463d; font-size: .8rem; font-weight: 700; }
+.booking-date-dropdown { position: relative; min-width: 0; }
+.booking-date-dropdown summary { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; min-height: 50px; padding: 12px 16px; border: 1px solid #ded4ca; color: #342b25; background: #fff; cursor: pointer; font-size: .85rem; list-style: none; }
+.booking-date-dropdown summary::-webkit-details-marker { display: none; }
+.booking-date-dropdown summary:focus-visible { outline: 2px solid #a38169; outline-offset: 2px; }
+.booking-date-calendar { position: absolute; top: calc(100% + 6px); right: 0; z-index: 20; display: grid; gap: 10px; box-sizing: border-box; width: min(340px, 90vw); padding: 14px; border: 1px solid #e5d9cf; border-radius: 6px; background: #fffdfa; box-shadow: 0 12px 32px #342b2526; }
+.booking-date-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.booking-date-picker .booking-date-header button, .booking-date-picker .booking-date-grid button { min-width: 0; padding: 7px 2px; border: 1px solid transparent; border-radius: 4px; color: #49392e; background: #f7f1eb; cursor: pointer; font: inherit; }
+.booking-date-header button { width: 34px; }
+.booking-date-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: .75rem; }
+.booking-date-grid > span { padding: 5px 0; color: #8e796a; }
+.booking-date-picker .booking-date-grid button.is-booked { color: #aaa; background: #f4f2f0; text-decoration: line-through; }
+.booking-date-picker .booking-date-grid button.is-selected { color: #fff; background: #6e5241; }
+.booking-date-picker .booking-date-grid button:disabled { cursor: not-allowed; opacity: .65; }
+.booking-date-picker small { color: #796a60; line-height: 1.5; }

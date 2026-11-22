@@ -1,0 +1,29 @@
+.refund-requests { margin-bottom: 18px; }
+.refund-requests .payments-toolbar p { margin: 6px 0 0; color: #897b70; font-size: .78rem; }
+.refund-requests .payments-toolbar > strong { color: #8c755f; font-size: .75rem; }
+.refund-requests-body { padding: 0 24px 24px; }
+.refund-requests-body > p { color: #897b70; font-size: .8rem; }
+.refund-request-list { display: grid; gap: 8px; }
+.refund-request-list > button { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 14px; border: 1px solid #e7ddd4; border-radius: 6px; background: #fffdfb; color: #45372e; text-align: left; cursor: pointer; }
+.refund-request-list > button[aria-pressed="true"] { border-color: #98765b; background: #f9f2ec; }
+.refund-request-list > button span { display: grid; gap: 5px; }
+.refund-request-list > button span:last-child { text-align: right; }
+.refund-request-list small { color: #897b70; font-size: .72rem; }
+.refund-request-list .refund-request-meta { justify-items: end; align-content: center; gap: 6px; }
+.refund-request-list .refund-list-status { display: inline-flex; width: fit-content; padding: 4px 9px; border-radius: 999px; color: #79543b; background: #f5e9dc; font-size: .68rem; font-weight: 700; }
+.refund-request-list .refund-list-status.status-refund_sent, .refund-request-list .refund-list-status.status-received { color: #416d4b; background: #e8f3e9; }
+.refund-request-list .refund-list-status.status-approved { color: #866022; background: #faf0d9; }
+.refund-request-list .refund-list-status.status-rejected { color: #934b43; background: #faeae7; }
+.refund-request-list .refund-view-details { color: #725641; font-weight: 700; }
+.refund-request-detail { padding-top: 2px; }
+.refund-request-detail > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.refund-request-detail h4 { margin: 0; }
+.refund-request-detail a { color: #725641; font-size: .75rem; font-weight: 700; }
+.refund-request-detail .refund-back { padding: 8px 10px; border: 1px solid #e2d5cb; border-radius: 5px; color: #725641; background: #fff; cursor: pointer; font-weight: 700; }
+.refund-client-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 14px; margin-top: 20px; padding: 18px 20px; border: 1px solid #ecdfd3; border-radius: 8px; background: #faf5ef; }
+.refund-client-heading span { display: block; color: #a38169; font-size: .63rem; font-weight: 800; letter-spacing: .1em; }
+.refund-client-heading h4 { margin: 6px 0 4px; color: #342b25; font: 400 1.3rem Georgia, serif; }
+.refund-client-heading p { margin: 0; color: #897b70; font-size: .75rem; }
+.refund-client-heading > div:last-child strong { display: block; margin-top: 5px; color: #416d4b; font-size: 1.1rem; }
+.refund-request-detail .booking-cancellation.is-admin { margin-bottom: 0; }
+@media (max-width: 600px) { .refund-requests-body { padding: 0 16px 16px; } .refund-client-heading { padding: 16px; } }

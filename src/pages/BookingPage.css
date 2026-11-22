@@ -894,3 +894,13 @@
   .booking-package-panel::-webkit-scrollbar { width: 6px; }
   .booking-package-panel::-webkit-scrollbar-thumb { border-radius: 99px; background: #cdbfb3; }
 }
+
+.booking-success-dialog { box-sizing: border-box; width: min(460px, calc(100% - 32px)); padding: 32px; border: 1px solid #eadbd0; border-radius: 12px; color: #342b25; background: #fffdfb; box-shadow: 0 24px 70px #2d1b1533; text-align: center; }
+.booking-success-dialog::backdrop { background: #21191499; }
+.booking-success-icon { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 18px; border-radius: 50%; color: #52765b; background: #e3f0e6; font-size: 1.5rem; font-weight: 700; }
+.booking-success-dialog > span { color: #a38169; font-size: .65rem; font-weight: 800; letter-spacing: .12em; }
+.booking-success-dialog h2 { margin: 10px 0; font: 400 1.8rem Georgia, serif; }
+.booking-success-dialog p { margin: 0; color: #75685e; font-size: .85rem; line-height: 1.6; }
+.booking-success-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+.booking-success-actions button, .booking-success-actions a { box-sizing: border-box; padding: 11px 16px; border: 1px solid #dacdc2; border-radius: 6px; color: #51443b; background: #fff; cursor: pointer; font: inherit; font-size: .8rem; font-weight: 700; text-decoration: none; }
+.booking-success-actions a { border-color: #342820; color: #fff; background: #342820; }

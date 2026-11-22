@@ -9,6 +9,7 @@ type Notification = { id: string; title: string; message: string; type: string; 
 // Where clicking a notification takes the admin.
 const notificationTarget = (notification: Notification) => {
   if (notification.type === "payment") return "/admin/payments";
+  if (notification.type === "cancellation") return notification.booking_id ? `/admin/payments?booking=${encodeURIComponent(notification.booking_id)}` : "/admin/payments";
   if (notification.booking_id) return `/admin/bookings?booking=${encodeURIComponent(notification.booking_id)}`;
   return "/admin/notifications";
 };
