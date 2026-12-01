@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 import { adminPageLoaders } from "./lib/adminPageLoaders";
 
 const AdminDashboard = lazy(adminPageLoaders.dashboard);
+const Analytics = lazy(adminPageLoaders.analytics);
 const AdminGalleries = lazy(adminPageLoaders.galleries);
 const AdminLayout = lazy(() => import("./admin/AdminLayout"));
 const AdminPackages = lazy(adminPageLoaders.packages);
@@ -30,6 +31,7 @@ const TeamDirectory = lazy(adminPageLoaders.teamDirectory);
 const PublicPortfolio = lazy(() => import("./pages/PublicPortfolio"));
 const BookingPage = lazy(() => import("./pages/BookingPage"));
 const RegistrationConfirmed = lazy(() => import("./pages/RegistrationConfirmed"));
+const PasswordRecovery = lazy(() => import("./pages/PasswordRecovery"));
 
 function ProtectedRoute({ children, roles }: { children: ReactNode; roles: string[] }) {
   const { session, role, loading } = useAuth();
@@ -70,6 +72,8 @@ function App() {
         <Route path="/login" element={<AuthPage key="login" />} />
         <Route path="/signup" element={<AuthPage key="signup" />} />
         <Route path="/auth/confirmed" element={<RegistrationConfirmed />} />
+        <Route path="/forgot-password" element={<PasswordRecovery mode="request" />} />
+        <Route path="/auth/reset-password" element={<PasswordRecovery mode="reset" />} />
 
         <Route path="/client" element={<ProtectedRoute roles={['client']}><ClientLayout /></ProtectedRoute>}>
           <Route index element={<Navigate to="/client/bookings" replace />} />
@@ -82,6 +86,7 @@ function App() {
 
         <Route path="/admin" element={<ProtectedRoute roles={['admin']}><AdminLayout /></ProtectedRoute>}>
           <Route index element={<AdminDashboard />} />
+          <Route path="analytics" element={<Analytics />} />
           <Route path="bookings" element={<BookingViews key="adminBookings" mode="admin" />} />
           <Route path="walk-in-booking" element={<AdminWalkInBooking />} />
           <Route path="calendar" element={<BookingViews key="adminCalendar" mode="calendar" />} />
@@ -99,7 +104,7 @@ function App() {
       </Routes></Suspense>
 
       {/* The booking assistant is for clients and visitors: not on the admin or team portals, and not over the log in / sign up forms. */}
-      {!/^\/(?:admin|photographer|login|signup|auth)(?:\/|$)/.test(pathname) && <ChatAssistant />}
+      {!/^\/(?:admin|photographer|login|signup|auth|forgot-password)(?:\/|$)/.test(pathname) && <ChatAssistant />}
 
     </>
   );

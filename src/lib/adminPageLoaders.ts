@@ -3,6 +3,7 @@
 // the background so switching admin pages doesn't wait for a download.
 export const adminPageLoaders = {
   dashboard: () => import("../admin/LiveDashboard"),
+  analytics: () => import("../admin/Analytics"),
   galleries: () => import("../admin/PrivateGalleries"),
   packages: () => import("../admin/AdminPackages"),
   todoList: () => import("../admin/LiveTodoList"),

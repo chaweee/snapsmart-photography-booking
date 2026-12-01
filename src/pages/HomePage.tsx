@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useAuth } from "../auth/authContext";
+import { supabase } from "../lib/supabase";
 import Navbar from "../components/Navbar";
 import heroImage from "../assets/hero.png";
 import PublicPackages from "../components/PublicPackages";
@@ -9,6 +12,17 @@ interface HomePageProps {
 
 function HomePage({ isLoggedIn }: HomePageProps) {
   const bookingDestination = isLoggedIn ? "/book" : "/login";
+  const { session, role } = useAuth();
+  const userId = session?.user.id;
+  const [profile, setProfile] = useState<{ id: string; name: string } | null>(null);
+  useEffect(() => {
+    if (!userId || role !== "client") return;
+    let active = true;
+    void supabase.from("profiles").select("full_name").eq("id", userId).maybeSingle().then(({ data }) => {
+      if (active && data?.full_name) setProfile({ id: userId, name: data.full_name });
+    });
+    return () => { active = false; };
+  }, [userId, role]);
 
   return (
     <div className="home-page">
@@ -18,6 +32,7 @@ function HomePage({ isLoggedIn }: HomePageProps) {
         <section className="home-hero" id="home">
           <div className="home-shell hero-layout">
             <div className="hero-copy">
+              {session && role === "client" && <div className="hero-client-greeting"><strong>Hello, {(profile?.id === userId && profile?.name) || session.user.user_metadata?.full_name || "Client"}!</strong></div>}
               <p className="section-eyebrow">TONI PHOTOGRAPHY</p>
 
               <h1>

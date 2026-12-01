@@ -95,6 +95,7 @@
   white-space: nowrap;
 }
 
+
 @media (min-width: 941px) {
   .is-client-navigation .navbar-links .navbar-link,
   .is-client-navigation .navbar-links .navbar-logout-button { font-size: .85rem; }

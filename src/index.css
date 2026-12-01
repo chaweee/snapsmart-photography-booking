@@ -311,6 +311,8 @@
   padding-bottom: 62px;
 }
 
+.hero-client-greeting { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 22px; }
+.hero-client-greeting strong { color: #846b59; font: italic 400 clamp(1.8rem, 2.6vw, 2.5rem) "Brush Script MT", "Segoe Script", cursive; overflow-wrap: anywhere; }
 .hero-copy {
   max-width: 600px;
 }

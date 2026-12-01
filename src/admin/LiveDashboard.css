@@ -5,7 +5,7 @@
 .live-dashboard-header > div > span { color: #807268; font-size: .85rem; }
 .live-dashboard-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
 .live-dashboard-controls label { display: grid; gap: 6px; color: #89786c; font-size: .7rem; font-weight: 700; }
-.live-dashboard-controls input { min-height: 42px; border: 1px solid #dfd4ca; padding: 0 10px; background: white; font: inherit; }
+.live-dashboard-controls input, .live-dashboard-controls select { min-height: 42px; border: 1px solid #dfd4ca; padding: 0 10px; background: white; font: inherit; }
 /* When no month is picked (all dates), hide the browser's "--------- ----" and show "All dates" instead. */
 .live-month-field { position: relative; display: block; }
 .live-month-field.is-all-dates input { color: transparent; }

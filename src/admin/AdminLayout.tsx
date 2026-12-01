@@ -13,6 +13,10 @@ const adminLinks = [
     path: "/admin",
   },
   {
+    label: "Analytics",
+    path: "/admin/analytics",
+  },
+  {
     label: "Bookings",
     path: "/admin/bookings",
   },

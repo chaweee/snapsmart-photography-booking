@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import heroImage from "../assets/hero.png";
 import { supabase } from "../lib/supabase";
+import { useToast } from "../lib/toast";
 import { EMAIL_ERROR, NAME_PART_MAX_LENGTH, emailInputProps, filterEmailInput, findNameError, isValidEmail, nameInputProps, stripNameChars } from "../lib/validation";
 
 const capitalizeName = (value: string) => value.replace(/(^|[\s'-])(\p{L})/gu, (_, separator: string, letter: string) => separator + letter.toLocaleUpperCase());
@@ -10,6 +11,7 @@ const capitalizeName = (value: string) => value.replace(/(^|[\s'-])(\p{L})/gu, (
 function AuthPage() {
   const location = useLocation();
   const navigate = useNavigate();
+  const showToast = useToast();
 
   const isLogin = location.pathname !== "/signup";
 
@@ -65,7 +67,7 @@ function AuthPage() {
       if (isLogin) {
         const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        const { data: profile, error: profileError } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
+        const { data: profile, error: profileError } = await supabase.from("profiles").select("role,full_name").eq("id", data.user.id).single();
         if (profileError || !profile) {
           setMessage("Your profile could not be loaded. Please contact the administrator.");
           return;
@@ -73,6 +75,8 @@ function AuthPage() {
         // Clients who clicked "Book now" on a package return to the booking form with it selected.
         const from = (location.state as { from?: unknown } | null)?.from;
         const clientDestination = typeof from === "string" && from.startsWith("/book") ? from : "/";
+        const greeting = profile.role === "client" ? profile.full_name?.trim() || "Client" : profile.role === "admin" ? "Admin" : profile.role === "videographer" ? "Videographer" : "Photographer";
+        showToast(`Hello, ${greeting}!`, { type: "success" });
         navigate(profile.role === "admin" ? "/admin" : profile.role === "client" ? clientDestination : "/photographer");
       } else {
         const { data, error } = await supabase.auth.signUp({
@@ -280,17 +284,9 @@ function AuthPage() {
                 <label htmlFor="password">Password</label>
 
                 {isLogin && (
-                  <button
-                    className="forgot-password"
-                    type="button"
-                    onClick={() =>
-                      (setMessageIsError(false), setMessage(
-                        "Password recovery will be connected when Supabase Auth is added.",
-                      ))
-                    }
-                  >
+                  <Link className="forgot-password" to="/forgot-password">
                     Forgot password?
-                  </button>
+                  </Link>
                 )}
               </div>
 

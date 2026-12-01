@@ -395,3 +395,19 @@
 @media (max-width: 850px) { .public-portfolio-grid { columns: 2; gap: 12px; } .public-portfolio-photo { margin-bottom: 12px; } }
 @media (max-width: 480px) { .public-portfolio-grid { columns: 1; } }
 @media (prefers-reduced-motion: reduce) { .public-portfolio-photo img { transition: none; } .public-portfolio-photo:hover img { transform: none; } }
+
+/* Compact portfolio highlights alongside the existing introduction. */
+.public-portfolio .portfolio-hero:has(.portfolio-slideshow) { background: radial-gradient(ellipse at 50% 70%, rgba(212, 188, 166, .48), transparent 55%), linear-gradient(145deg, #f8f5f0 0%, #eee5db 55%, #f8f5f1 100%); }
+.public-portfolio-hero:has(.portfolio-slideshow) { display: flex; flex-direction: column; align-items: center; gap: 42px; text-align: center; }
+.public-portfolio-hero:has(.portfolio-slideshow) .public-portfolio-intro h1, .public-portfolio-hero:has(.portfolio-slideshow) .public-portfolio-intro p { margin-left: auto; margin-right: auto; }
+.portfolio-slideshow { position: relative; width: min(100%, 1100px); height: 650px; display: grid; place-items: center; overflow: hidden; }
+.portfolio-slideshow:focus-visible { outline: 2px solid #927b69; outline-offset: 5px; }
+.portfolio-slideshow-image { position: absolute; width: 68%; height: 94%; display: flex; justify-content: center; align-items: center; opacity: 0; transform: translateX(115%) scale(.86); transition: transform 650ms cubic-bezier(.22, 1, .36, 1), opacity 650ms ease; pointer-events: none; }
+.portfolio-slideshow-image img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: 0 12px 32px rgba(41, 34, 30, .15); }
+.portfolio-slideshow-image.is-current { z-index: 2; opacity: 1; transform: translateX(0) scale(1); }
+.portfolio-slideshow-image.is-next { z-index: 1; opacity: .55; transform: translateX(76%) scale(.85); }
+.portfolio-slideshow-image.is-previous { z-index: 1; opacity: .4; transform: translateX(-76%) scale(.85); }
+.portfolio-slideshow-image.is-hidden-left { transform: translateX(-115%) scale(.86); }
+@media (max-width: 850px) { .public-portfolio-hero:has(.portfolio-slideshow) { gap: 34px; } .portfolio-slideshow { max-width: 680px; height: 460px; } }
+@media (max-width: 480px) { .portfolio-slideshow { height: 340px; } }
+@media (prefers-reduced-motion: reduce) { .portfolio-slideshow-image { transition: none; } }

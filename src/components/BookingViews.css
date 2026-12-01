@@ -144,3 +144,11 @@
   .receipt-section, .receipt-balance { break-inside: avoid; }
   .receipt-dialog[open] .receipt-controls { display: none; }
 }
+.calendar-status-dots, .calendar-status-legend { display: flex; align-items: center; gap: 5px; }
+.calendar-status-legend { flex-wrap: wrap; gap: 16px; margin-top: 16px; color: #64584d; font-size: .75rem; }
+.calendar-status-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.calendar-status-dots i, .calendar-status-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.calendar-status-completed { background: #548257; }
+.calendar-status-confirmed { background: #496fa4; }
+.calendar-status-other { background: #b68a51; }
+.booking-calendar-event small.calendar-event-completed { color: #356b39; background: #e6f2e6; }
